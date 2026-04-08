@@ -1,0 +1,35 @@
+name: Compila EXE Windows
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Installa Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Installa dipendenze
+        run: npm install
+
+      - name: Compila EXE Windows
+        run: npm run build-win
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Carica il risultato
+        uses: actions/upload-artifact@v4
+        with:
+          name: Preventivi-Tecnip-Setup
+          path: dist/*.exe
+          retention-days: 30
